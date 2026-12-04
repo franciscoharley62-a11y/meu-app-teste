@@ -1,0 +1,248 @@
+:root {
+    --primary-color: #2ecc71;
+    --primary-dark: #27ae60;
+    --primary-light: #eafaf1;
+    --bg-color: #f4f9f6;
+    --text-dark: #2c3e50;
+    --text-light: #7f8c8d;
+    --white: #ffffff;
+    --border-color: #dfe6e9;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 16px;
+}
+
+.container {
+    background-color: var(--white);
+    width: 100%;
+    max-width: 420px;
+    padding: 24px 22px 28px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+    margin: 0 auto;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 6px;
+    background-color: #ecf0f1;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 66%;
+    height: 100%;
+    background-color: var(--primary-color);
+    border-radius: 10px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 8px;
+}
+
+.logo span {
+    color: var(--text-dark);
+}
+
+.header h1 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.subtitle {
+    font-size: 13px;
+    color: var(--text-light);
+    margin-top: 4px;
+    line-height: 1.4;
+}
+
+.goals-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.goal-card {
+    cursor: pointer;
+    display: block;
+}
+
+.goal-card input[type="radio"] {
+    display: none;
+}
+
+.goal-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border: 1.5px solid var(--border-color);
+    border-radius: 14px;
+    background-color: #fafafa;
+    transition: all 0.25s ease;
+}
+
+.goal-icon {
+    font-size: 24px;
+    min-width: 32px;
+    text-align: center;
+}
+
+.goal-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.goal-text strong {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.goal-text span {
+    font-size: 12px;
+    color: var(--text-light);
+    line-height: 1.3;
+    margin-top: 2px;
+}
+
+.check-circle {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    border: 2px solid var(--border-color);
+    border-radius: 50%;
+    position: relative;
+    transition: all 0.25s ease;
+}
+
+/* Estado selecionado do cartão */
+.goal-card input[type="radio"]:checked + .goal-content {
+    border-color: var(--primary-color);
+    background-color: var(--primary-light);
+}
+
+.goal-card input[type="radio"]:checked + .goal-content .check-circle {
+    border-color: var(--primary-color);
+    background-color: var(--primary-color);
+}
+
+.goal-card input[type="radio"]:checked + .goal-content .check-circle::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background-color: var(--white);
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.metrics-section {
+    border-top: 1px solid #ecf0f1;
+    padding-top: 18px;
+    margin-bottom: 20px;
+}
+
+.section-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+}
+
+.metrics-row {
+    display: flex;
+    gap: 10px;
+}
+
+.form-group {
+    margin-bottom: 12px;
+    width: 100%;
+}
+
+label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    margin-bottom: 5px;
+    color: var(--text-dark);
+}
+
+input[type="number"] {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1.5px solid var(--border-color);
+    border-radius: 10px;
+    font-size: 14px;
+    color: var(--text-dark);
+    background-color: #fafafa;
+}
+
+input[type="number"]:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background-color: var(--white);
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.btn-back {
+    flex: 1;
+    padding: 13px;
+    text-align: center;
+    background-color: #ecf0f1;
+    color: var(--text-dark);
+    text-decoration: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.btn-submit {
+    flex: 2;
+    padding: 13px;
+    background-color: var(--primary-color);
+    color: var(--white);
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-submit:active {
+    background-color: var(--primary-dark);
+}
